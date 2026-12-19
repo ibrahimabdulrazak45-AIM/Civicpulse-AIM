@@ -1,0 +1,9 @@
+type_code,type_name,time_allowed_hrs,clock,in_measures,valid_from,valid_to
+LEAKAGE,Leakage,24,WORKING,true,2025-11-01,
+NO_WATER,No water,12,24X7,true,2025-11-01,
+LOW_PRESSURE,Low pressure,48,WORKING,true,2025-11-01,
+SEWER_OVERFLOW,Sewer overflow,8,24X7,true,2025-11-01,
+CONTAMINATED,Contaminated water,24,24X7,true,2025-11-01,
+METER_FAULT,Meter fault,72,WORKING,true,2025-11-01,
+BILLING,Billing,,,false,2025-11-01,
+TANKER,Tanker request,,,false,2025-11-01,
