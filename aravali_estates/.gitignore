@@ -9,11 +9,15 @@ htmlcov/
 .env.*
 !.env.example
 .streamlit/secrets.toml
+*.egg-info/
 
 # Never commit client source exports or generated analytical data.
 data/raw/*
 !data/raw/.gitkeep
 data/processed/*
+!data/processed/complaints_cleaned.csv
+!data/processed/complaints_duplicates.csv
+!data/processed/complaints_rejected.csv
 !data/processed/.gitkeep
 *.parquet
 *.duckdb
