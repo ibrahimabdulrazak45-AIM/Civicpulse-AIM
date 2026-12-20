@@ -12,7 +12,8 @@ st.set_page_config(
 st.title("Aravali Estates | Service Analytics Dashboard")
 st.caption("Complaint analysis | November 2025 to October 2026")
 
-DATA_FILE = Path("data/processed/complaints_cleaned.csv")
+BASE_DIR = Path(__file__).resolve().parent
+DATA_FILE = BASE_DIR / "data/processed/complaints_cleaned.csv"
 
 @st.cache_data
 def load_data():
