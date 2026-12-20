@@ -22,3 +22,4 @@ streamlit run app.py
 - [Project Brief](docs/project_brief.pdf)
 - [Technical Documentation](docs/technical_documentation.pdf)
 - [Assignment Guidelines](docs/assignment_guidelines.pdf)
+
