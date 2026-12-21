@@ -2,6 +2,7 @@
 -- fact_complaint: every accepted complaint with its clock, time allowed and whether it closed within time.
 -- Grain: one row per complaint (comp_no). Built from stg_complaints after duplicates and rejects are set aside.
 -- Month = month of registration (rule 1). Clock stop = close_ts until open point 1 is answered (RESOLVED_DT not trusted).
+-- due_ts: 24X7 types add the hours on the clock; WORKING types use working_due_ts() from dim_date.sql.
 -- Open complaints are measured up to the as-of time set in the build (variable as_of_ts).
 CREATE OR REPLACE TABLE fact_complaint AS
 WITH base AS (
@@ -42,7 +43,9 @@ SELECT
          WHEN b.clock = '24X7'    THEN date_diff('second', b.reg_ts, b.measure_end) / 3600.0
     END                                                   AS hours_counted,
     b.time_allowed_hrs,
-    CASE WHEN b.clock = '24X7' THEN b.reg_ts + to_hours(b.time_allowed_hrs) END AS due_ts,  -- WORKING due_ts computed in Python helper
+    CASE WHEN b.clock = '24X7'    THEN b.reg_ts + to_hours(b.time_allowed_hrs)
+         WHEN b.clock = 'WORKING' THEN working_due_ts(b.reg_ts, b.time_allowed_hrs)  -- working-hours calendar, skips holidays
+    END                                                   AS due_ts,
     CASE WHEN b.time_allowed_hrs IS NULL OR b.is_open THEN NULL
          ELSE (CASE WHEN b.clock = 'WORKING' THEN COALESCE(w.working_hrs, 0)
                     ELSE date_diff('second', b.reg_ts, b.measure_end) / 3600.0 END) <= b.time_allowed_hrs

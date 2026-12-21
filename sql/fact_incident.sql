@@ -35,6 +35,9 @@ SELECT
     g.type_code, g.zone_code, g.locality_code,
     g.first_reg_ts, g.last_reg_ts, g.complaint_count, g.stop_ts,
     (g.stop_ts IS NULL) AS is_open,
+    CASE WHEN t.clock = '24X7'    THEN g.first_reg_ts + to_hours(t.time_allowed_hrs)
+         WHEN t.clock = 'WORKING' THEN working_due_ts(g.first_reg_ts, t.time_allowed_hrs)
+    END AS due_ts,
     CASE WHEN g.stop_ts IS NULL OR t.clock IS NULL THEN NULL
          WHEN t.clock = '24X7' THEN date_diff('second', g.first_reg_ts, g.stop_ts) / 3600.0 <= t.time_allowed_hrs
          ELSE (SELECT SUM(GREATEST(0, date_diff('second', GREATEST(g.first_reg_ts, d.work_start),

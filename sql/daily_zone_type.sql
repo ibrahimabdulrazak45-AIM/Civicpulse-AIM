@@ -1,19 +1,16 @@
 -- Owner: Bhumika Gandhi
 -- daily_zone_type: daily counts per zone and type for trends and backlog (R9, R14), for complaints and for incidents.
 -- Grain: one row per date, zone_code, type_code and unit (COMPLAINT or INCIDENT).
+-- overdue uses due_ts from the fact tables, so WORKING types follow the working-hours calendar.
 -- open_at_end_of_day = registered on or before the date and not stopped by 23:59:59 that day.
 CREATE OR REPLACE TABLE daily_zone_type AS
 WITH units AS (
     SELECT 'COMPLAINT' AS unit, type_code, zone_code, reg_ts AS start_ts, stop_ts,
-           CASE WHEN f.time_allowed_hrs IS NOT NULL THEN reg_ts + to_hours(time_allowed_hrs) END AS due_ts
+           due_ts
     FROM fact_complaint f WHERE in_measures
     UNION ALL
-    SELECT 'INCIDENT', i.type_code, i.zone_code, i.first_reg_ts, i.stop_ts,
-           i.first_reg_ts + to_hours(t.time_allowed_hrs)
+    SELECT 'INCIDENT', i.type_code, i.zone_code, i.first_reg_ts, i.stop_ts, i.due_ts
     FROM fact_incident i
-    LEFT JOIN dim_complaint_type t
-           ON t.type_code = i.type_code
-          AND CAST(i.first_reg_ts AS DATE) BETWEEN t.valid_from AND COALESCE(t.valid_to, DATE '9999-12-31')
 ),
 grid AS (
     SELECT d.date, k.zone_code, k.type_code, k.unit
