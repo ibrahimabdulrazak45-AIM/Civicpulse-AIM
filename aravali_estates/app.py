@@ -79,17 +79,22 @@ if selected_zones:
     ]
 
 total = len(filtered)
+if total == 0:
+    st.warning("No complaints match the selected filters. Adjust the date range, category, or zone selection.")
+    st.stop()
+
 open_count = filtered["STATUS"].isin(["OPEN", "IN PROGRESS"]).sum()
 closed_count = filtered["STATUS"].isin(["CLOSED", "RESOLVED"]).sum()
 zone_count = filtered["ZONE"].nunique()
+resolution_rate = (closed_count / total) * 100
 
-
-col1, col2, col3, col4 = st.columns(4)
+col1, col2, col3, col4, col5 = st.columns(5)
 
 col1.metric("Total complaints", f"{total:,}")
 col2.metric("Open / In progress", f"{open_count:,}")
 col3.metric("Closed / Resolved", f"{closed_count:,}")
-col4.metric("Zones covered", zone_count)
+col4.metric("Resolution rate", f"{resolution_rate:.1f}%")
+col5.metric("Zones covered", zone_count)
 
 st.divider()
 
