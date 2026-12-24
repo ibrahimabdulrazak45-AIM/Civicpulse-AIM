@@ -57,7 +57,7 @@ def build_resolution_features(df: pd.DataFrame, supply_rota: dict[tuple[str, int
     out["reg_hour_adjusted"] = [
         adjust_batch_9am_hour(ts, src) for ts, src in zip(reg_ts, out["SOURCE"])
     ]
-    out["day_of_week"] = reg_ts.dt.dayofweek
+    out["day_of_week"] = reg_ts.dt.day_of_week
     out["is_saturday"] = (out["day_of_week"] == 5).astype(int)
     out["is_working_hours_reg"] = (
         (out["day_of_week"] < 6)

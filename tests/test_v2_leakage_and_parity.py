@@ -47,7 +47,7 @@ def test_seasonal_naive_14day_forecast_and_backtest() -> None:
         "date": dates,
         "COMP_TYPE": "LEAKAGE",
         "ZONE_UNIFIED": "ZONE 4",
-        "complaints": [10 if d.dayofweek < 6 else 4 for d in dates],
+        "complaints": [10 if d.day_of_week < 6 else 4 for d in dates],
     })
     preds = forecast_seasonal_naive(history, origin_date="2026-09-01", horizon_days=14)
     assert len(preds) == 14

@@ -14,7 +14,7 @@ def forecast_seasonal_naive(
     df = history_df.copy()
     df["date"] = pd.to_datetime(df["date"]).dt.normalize()
     df = df[(df["date"] < origin) & (df["COMP_TYPE"] != "BILLING")]
-    df["dow"] = df["date"].dt.dayofweek
+    df["dow"] = df["date"].dt.day_of_week
 
     trailing_start = origin - pd.Timedelta(days=28)
     recent = df[df["date"] >= trailing_start]
@@ -29,7 +29,7 @@ def forecast_seasonal_naive(
     grid = combos.assign(_k=1).merge(
         pd.DataFrame({"target_date": future_dates, "_k": 1}), on="_k"
     ).drop(columns="_k")
-    grid["dow"] = grid["target_date"].dt.dayofweek
+    grid["dow"] = grid["target_date"].dt.day_of_week
 
     preds = grid.merge(grouped, on=["COMP_TYPE", "ZONE_UNIFIED", "dow"], how="left")
     preds["predicted_complaints"] = preds["predicted_complaints"].fillna(0.0)
