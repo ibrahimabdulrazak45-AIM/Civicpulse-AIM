@@ -49,7 +49,7 @@ def build_resolution_features(df: pd.DataFrame, supply_rota: dict[tuple[str, int
         raise ValueError(f"Data leakage detected! Forbidden post-creation columns present: {sorted(leaked)}")
 
     out = pd.DataFrame(index=df.index)
-    reg_ts = pd.to_datetime(df["REG_DT"])
+    reg_ts = pd.to_datetime(df["REG_DT"], format="mixed")
     out["COMP_TYPE"] = df["COMP_TYPE"].astype(str).str.strip().str.upper()
     out["ZONE_UNIFIED"] = df["ZONE"].map(unify_zone)
     out["SOURCE"] = df.get("SOURCE", pd.Series("PHONE", index=df.index)).astype(str).str.strip().str.upper()
